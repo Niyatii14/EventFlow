@@ -1,0 +1,36 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Generated Prisma client
+backend/generated/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Local AI agent configuration
+backend/.agents/
+backend/.claude/
+backend/.cursor/
+backend/.devin/
+
+# Testing
+coverage/
