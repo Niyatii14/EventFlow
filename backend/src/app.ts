@@ -1,6 +1,7 @@
 
 import express from "express";
 import cors from "cors";
+import eventRoutes from "./modules/events/event.routes.js";
 
 import {
   notFoundHandler,
@@ -22,6 +23,9 @@ app.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use("/api/v1/events", eventRoutes);
+
 
 // Handle unknown routes
 app.use(notFoundHandler);
