@@ -39,17 +39,23 @@ model Event {
   @@map("events")
 }
 
+
 model OutboxEvent {
-  id          String    @id @default(uuid()) @db.Uuid
-  eventType   String    @map("event_type")
-  payload     Json
-  published   Boolean   @default(false)
-  createdAt   DateTime  @default(now()) @map("created_at")
-  publishedAt DateTime? @map("published_at")
+  id             String    @id @default(uuid()) @db.Uuid
+  eventType      String    @map("event_type")
+  payload        Json
+  published      Boolean   @default(false)
+  claimedAt      DateTime? @map("claimed_at")
+  claimedBy      String?   @map("claimed_by")
+  claimExpiresAt DateTime? @map("claim_expires_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  publishedAt    DateTime? @map("published_at")
 
   @@index([published, createdAt])
+  @@index([claimExpiresAt])
   @@map("outbox_events")
 }
+
 
 model EventDelivery {
   id             String         @id @default(uuid()) @db.Uuid
