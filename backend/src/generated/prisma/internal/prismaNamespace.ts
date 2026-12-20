@@ -848,6 +848,9 @@ export const OutboxEventScalarFieldEnum = {
   eventType: 'eventType',
   payload: 'payload',
   published: 'published',
+  claimedAt: 'claimedAt',
+  claimedBy: 'claimedBy',
+  claimExpiresAt: 'claimExpiresAt',
   createdAt: 'createdAt',
   publishedAt: 'publishedAt'
 } as const

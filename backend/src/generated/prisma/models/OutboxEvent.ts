@@ -28,6 +28,9 @@ export type OutboxEventMinAggregateOutputType = {
   id: string | null
   eventType: string | null
   published: boolean | null
+  claimedAt: Date | null
+  claimedBy: string | null
+  claimExpiresAt: Date | null
   createdAt: Date | null
   publishedAt: Date | null
 }
@@ -36,6 +39,9 @@ export type OutboxEventMaxAggregateOutputType = {
   id: string | null
   eventType: string | null
   published: boolean | null
+  claimedAt: Date | null
+  claimedBy: string | null
+  claimExpiresAt: Date | null
   createdAt: Date | null
   publishedAt: Date | null
 }
@@ -45,6 +51,9 @@ export type OutboxEventCountAggregateOutputType = {
   eventType: number
   payload: number
   published: number
+  claimedAt: number
+  claimedBy: number
+  claimExpiresAt: number
   createdAt: number
   publishedAt: number
   _all: number
@@ -55,6 +64,9 @@ export type OutboxEventMinAggregateInputType = {
   id?: true
   eventType?: true
   published?: true
+  claimedAt?: true
+  claimedBy?: true
+  claimExpiresAt?: true
   createdAt?: true
   publishedAt?: true
 }
@@ -63,6 +75,9 @@ export type OutboxEventMaxAggregateInputType = {
   id?: true
   eventType?: true
   published?: true
+  claimedAt?: true
+  claimedBy?: true
+  claimExpiresAt?: true
   createdAt?: true
   publishedAt?: true
 }
@@ -72,6 +87,9 @@ export type OutboxEventCountAggregateInputType = {
   eventType?: true
   payload?: true
   published?: true
+  claimedAt?: true
+  claimedBy?: true
+  claimExpiresAt?: true
   createdAt?: true
   publishedAt?: true
   _all?: true
@@ -154,6 +172,9 @@ export type OutboxEventGroupByOutputType = {
   eventType: string
   payload: runtime.JsonValue
   published: boolean
+  claimedAt: Date | null
+  claimedBy: string | null
+  claimExpiresAt: Date | null
   createdAt: Date
   publishedAt: Date | null
   _count: OutboxEventCountAggregateOutputType | null
@@ -184,6 +205,9 @@ export type OutboxEventWhereInput = {
   eventType?: Prisma.StringFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonFilter<"OutboxEvent">
   published?: Prisma.BoolFilter<"OutboxEvent"> | boolean
+  claimedAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
+  claimedBy?: Prisma.StringNullableFilter<"OutboxEvent"> | string | null
+  claimExpiresAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"OutboxEvent"> | Date | string
   publishedAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
 }
@@ -193,6 +217,9 @@ export type OutboxEventOrderByWithRelationInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  claimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  claimedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  claimExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
 }
@@ -205,6 +232,9 @@ export type OutboxEventWhereUniqueInput = Prisma.AtLeast<{
   eventType?: Prisma.StringFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonFilter<"OutboxEvent">
   published?: Prisma.BoolFilter<"OutboxEvent"> | boolean
+  claimedAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
+  claimedBy?: Prisma.StringNullableFilter<"OutboxEvent"> | string | null
+  claimExpiresAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"OutboxEvent"> | Date | string
   publishedAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
 }, "id">
@@ -214,6 +244,9 @@ export type OutboxEventOrderByWithAggregationInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  claimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  claimedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  claimExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.OutboxEventCountOrderByAggregateInput
@@ -229,6 +262,9 @@ export type OutboxEventScalarWhereWithAggregatesInput = {
   eventType?: Prisma.StringWithAggregatesFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonWithAggregatesFilter<"OutboxEvent">
   published?: Prisma.BoolWithAggregatesFilter<"OutboxEvent"> | boolean
+  claimedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OutboxEvent"> | Date | string | null
+  claimedBy?: Prisma.StringNullableWithAggregatesFilter<"OutboxEvent"> | string | null
+  claimExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OutboxEvent"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OutboxEvent"> | Date | string
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OutboxEvent"> | Date | string | null
 }
@@ -238,6 +274,9 @@ export type OutboxEventCreateInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: boolean
+  claimedAt?: Date | string | null
+  claimedBy?: string | null
+  claimExpiresAt?: Date | string | null
   createdAt?: Date | string
   publishedAt?: Date | string | null
 }
@@ -247,6 +286,9 @@ export type OutboxEventUncheckedCreateInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: boolean
+  claimedAt?: Date | string | null
+  claimedBy?: string | null
+  claimExpiresAt?: Date | string | null
   createdAt?: Date | string
   publishedAt?: Date | string | null
 }
@@ -256,6 +298,9 @@ export type OutboxEventUpdateInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  claimedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -265,6 +310,9 @@ export type OutboxEventUncheckedUpdateInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  claimedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -274,6 +322,9 @@ export type OutboxEventCreateManyInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: boolean
+  claimedAt?: Date | string | null
+  claimedBy?: string | null
+  claimExpiresAt?: Date | string | null
   createdAt?: Date | string
   publishedAt?: Date | string | null
 }
@@ -283,6 +334,9 @@ export type OutboxEventUpdateManyMutationInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  claimedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -292,6 +346,9 @@ export type OutboxEventUncheckedUpdateManyInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  claimedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -301,6 +358,9 @@ export type OutboxEventCountOrderByAggregateInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  claimedAt?: Prisma.SortOrder
+  claimedBy?: Prisma.SortOrder
+  claimExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
 }
@@ -309,6 +369,9 @@ export type OutboxEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  claimedAt?: Prisma.SortOrder
+  claimedBy?: Prisma.SortOrder
+  claimExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
 }
@@ -317,6 +380,9 @@ export type OutboxEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   published?: Prisma.SortOrder
+  claimedAt?: Prisma.SortOrder
+  claimedBy?: Prisma.SortOrder
+  claimExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
 }
@@ -329,6 +395,10 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 
 
 export type OutboxEventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -336,6 +406,9 @@ export type OutboxEventSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   eventType?: boolean
   payload?: boolean
   published?: boolean
+  claimedAt?: boolean
+  claimedBy?: boolean
+  claimExpiresAt?: boolean
   createdAt?: boolean
   publishedAt?: boolean
 }, ExtArgs["result"]["outboxEvent"]>
@@ -345,6 +418,9 @@ export type OutboxEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   eventType?: boolean
   payload?: boolean
   published?: boolean
+  claimedAt?: boolean
+  claimedBy?: boolean
+  claimExpiresAt?: boolean
   createdAt?: boolean
   publishedAt?: boolean
 }, ExtArgs["result"]["outboxEvent"]>
@@ -354,6 +430,9 @@ export type OutboxEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   eventType?: boolean
   payload?: boolean
   published?: boolean
+  claimedAt?: boolean
+  claimedBy?: boolean
+  claimExpiresAt?: boolean
   createdAt?: boolean
   publishedAt?: boolean
 }, ExtArgs["result"]["outboxEvent"]>
@@ -363,11 +442,14 @@ export type OutboxEventSelectScalar = {
   eventType?: boolean
   payload?: boolean
   published?: boolean
+  claimedAt?: boolean
+  claimedBy?: boolean
+  claimExpiresAt?: boolean
   createdAt?: boolean
   publishedAt?: boolean
 }
 
-export type OutboxEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventType" | "payload" | "published" | "createdAt" | "publishedAt", ExtArgs["result"]["outboxEvent"]>
+export type OutboxEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventType" | "payload" | "published" | "claimedAt" | "claimedBy" | "claimExpiresAt" | "createdAt" | "publishedAt", ExtArgs["result"]["outboxEvent"]>
 
 export type $OutboxEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OutboxEvent"
@@ -377,6 +459,9 @@ export type $OutboxEventPayload<ExtArgs extends runtime.Types.Extensions.Interna
     eventType: string
     payload: runtime.JsonValue
     published: boolean
+    claimedAt: Date | null
+    claimedBy: string | null
+    claimExpiresAt: Date | null
     createdAt: Date
     publishedAt: Date | null
   }, ExtArgs["result"]["outboxEvent"]>
@@ -806,6 +891,9 @@ export interface OutboxEventFieldRefs {
   readonly eventType: Prisma.FieldRef<"OutboxEvent", 'String'>
   readonly payload: Prisma.FieldRef<"OutboxEvent", 'Json'>
   readonly published: Prisma.FieldRef<"OutboxEvent", 'Boolean'>
+  readonly claimedAt: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
+  readonly claimedBy: Prisma.FieldRef<"OutboxEvent", 'String'>
+  readonly claimExpiresAt: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
   readonly publishedAt: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
 }
