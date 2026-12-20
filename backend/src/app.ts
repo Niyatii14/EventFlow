@@ -2,9 +2,14 @@
 import express from "express";
 import cors from "cors";
 
+import {
+  notFoundHandler,
+  errorHandler,
+} from "./middlewares/error.middleware.js";
+
 const app = express();
 
-// Middleware
+// Global middleware
 app.use(cors());
 app.use(express.json());
 
@@ -14,8 +19,14 @@ app.get("/health", (req, res) => {
     status: "success",
     service: "EventFlow API",
     message: "Server is healthy",
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
   });
 });
+
+// Handle unknown routes
+app.use(notFoundHandler);
+
+// Centralized error handling
+app.use(errorHandler);
 
 export default app;
