@@ -1,10 +1,8 @@
-import dotenv from "dotenv";
+
 import app from "./app.js";
+import { env } from "./config/env.js";
 
-dotenv.config();
-
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-  console.log(`EventFlow API running on port ${PORT}`);
+const server = app.listen(env.PORT, () => {
+  console.log(`EventFlow API running on port ${env.PORT}`);
+  console.log(`Environment: ${env.NODE_ENV}`);
 });

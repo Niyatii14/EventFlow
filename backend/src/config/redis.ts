@@ -1,15 +1,11 @@
 
 import Redis from "ioredis";
+import { env } from "./env.js";
 
-const redisUrl = process.env.REDIS_URL;
-
-if (!redisUrl) {
-  throw new Error("REDIS_URL is not configured");
-}
-
-export const redis = new Redis(redisUrl, {
+export const redis = new Redis(env.REDIS_URL, {
   maxRetriesPerRequest: 3,
   enableReadyCheck: true,
+
   retryStrategy(times) {
     if (times > 10) {
       return null;
