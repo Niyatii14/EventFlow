@@ -1,6 +1,5 @@
 
-import "dotenv/config";
-
+import { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../config/database.js";
 import { redis } from "../config/redis.js";
 
@@ -11,14 +10,23 @@ const BATCH_SIZE = 10;
 let isRunning = true;
 
 async function publishOutboxEvents() {
-  const events = await prisma.outboxEvent.findMany({
-    where: {
-      published: false,
-    },
-    orderBy: {
-      createdAt: "asc",
-    },
-    take: BATCH_SIZE,
+  const events = await prisma.$transaction(async (tx) => {
+    const claimedEvents = await tx.$queryRaw<
+      Array<{
+        id: string;
+        event_type: string;
+        payload: Prisma.JsonValue;
+      }>
+    >`
+      SELECT id, event_type, payload
+      FROM outbox_events
+      WHERE published = false
+      ORDER BY created_at ASC
+      LIMIT ${BATCH_SIZE}
+      FOR UPDATE SKIP LOCKED
+    `;
+
+    return claimedEvents;
   });
 
   for (const event of events) {
@@ -29,15 +37,13 @@ async function publishOutboxEvents() {
         "eventId",
         event.id,
         "eventType",
-        event.eventType,
+        event.event_type,
         "payload",
         JSON.stringify(event.payload)
       );
 
       await prisma.outboxEvent.update({
-        where: {
-          id: event.id,
-        },
+        where: { id: event.id },
         data: {
           published: true,
           publishedAt: new Date(),
@@ -46,10 +52,7 @@ async function publishOutboxEvents() {
 
       console.log(`Published event: ${event.id}`);
     } catch (error) {
-      console.error(
-        `Failed to publish event ${event.id}:`,
-        error
-      );
+      console.error(`Failed to publish event ${event.id}:`, error);
     }
   }
 }
@@ -64,9 +67,11 @@ async function startWorker() {
       console.error("Outbox polling error:", error);
     }
 
-    await new Promise((resolve) =>
-      setTimeout(resolve, POLL_INTERVAL)
-    );
+    if (isRunning) {
+      await new Promise((resolve) =>
+        setTimeout(resolve, POLL_INTERVAL)
+      );
+    }
   }
 }
 
