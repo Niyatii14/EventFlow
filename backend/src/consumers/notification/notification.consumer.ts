@@ -5,6 +5,8 @@ import { prisma } from "../../config/database.js";
 const STREAM_NAME = "eventflow:events";
 const GROUP_NAME = "notification-group";
 const CONSUMER_NAME = "notification-worker-1";
+const MIN_IDLE_TIME_MS = 60_000;
+const CLAIM_BATCH_SIZE = 10;
 
 async function initializeConsumerGroup() {
   try {
@@ -83,14 +85,63 @@ async function processEvent(
   console.log(`Acknowledged event: ${eventId}`);
 }
 
+async function recoverPendingMessages() {
+  let cursor = "0-0";
+
+  type AutoClaimResponse = [
+    string,
+    Array<[string, string[]]>,
+    string[]
+  ];
+
+  do {
+    const response = (await redis.call(
+      "XAUTOCLAIM",
+      STREAM_NAME,
+      GROUP_NAME,
+      CONSUMER_NAME,
+      String(MIN_IDLE_TIME_MS),
+      cursor,
+      "COUNT",
+      String(CLAIM_BATCH_SIZE)
+    )) as AutoClaimResponse;
+
+    const [nextCursor, messages, deletedIds] = response;
+
+    if (deletedIds.length > 0) {
+      console.warn("Deleted pending message IDs:", deletedIds);
+    }
+
+    for (const [messageId, fields] of messages) {
+      try {
+        if (!fields || fields.length === 0) {
+          console.error(`Empty recovered message: ${messageId}`);
+          continue;
+        }
+
+        console.log(`Recovering pending message: ${messageId}`);
+        await processEvent(messageId, fields);
+      } catch (error) {
+        console.error(
+          `Recovered message processing failed: ${messageId}`,
+          error
+        );
+      }
+    }
+
+    cursor = nextCursor;
+  } while (cursor !== "0-0");
+}
 async function startConsumer() {
   await initializeConsumerGroup();
 
   console.log("Notification Consumer started...");
 
   while (true) {
-    try {
-      const result = await redis.xreadgroup(
+  try {
+    await recoverPendingMessages();
+
+    const result = await redis.xreadgroup(
         "GROUP",
         GROUP_NAME,
         CONSUMER_NAME,
